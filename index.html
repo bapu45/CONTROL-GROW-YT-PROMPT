@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meanwhile Mayank – Video Creation Prompt Library</title>
+<meta name="description" content="Three AI video creation master prompts in one place. Expand, read and copy each prompt with one click.">
+<meta name="theme-color" content="#05050a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#05050a; --ink:#f2f3fb; --muted:#a4a8c4; --faint:#6f7494;
+  --blue:#4d7cff; --violet:#9a5cff; --cyan:#47d6ff;
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.10); --line-strong:rgba(140,150,255,.35);
+  --radius:22px;
+  --display:"Bricolage Grotesque","Noto Sans Devanagari",system-ui,sans-serif;
+  --body:"DM Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:
+   radial-gradient(900px 600px at 12% -10%,rgba(77,124,255,.28),transparent 60%),
+   radial-gradient(800px 600px at 95% 5%,rgba(154,92,255,.24),transparent 60%),
+   radial-gradient(900px 700px at 50% 115%,rgba(71,214,255,.10),transparent 60%),var(--bg)}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;text-align:center}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.orb.a{width:260px;height:260px;background:var(--blue);left:-60px;top:20px}
+.orb.b{width:300px;height:300px;background:var(--violet);right:-80px;top:80px;animation-delay:-6s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(30px,24px,0) scale(1.12)}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.85rem;color:var(--muted)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:.98;margin:22px 0 12px;font-size:clamp(2.7rem,10.5vw,6rem);
+  background:linear-gradient(100deg,#fff 10%,#b9c8ff 45%,#c9a6ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sub{font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,3.6vw,1.6rem);color:#d7dcff;margin:0 0 14px}
+.lead{max-width:560px;margin:0 auto 28px;color:var(--muted);font-size:1.02rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* buttons */
+.btn{appearance:none;border:1px solid var(--line);background:var(--glass-2);color:var(--ink);font:600 .95rem/1 var(--body);min-height:48px;padding:0 22px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;transition:transform .18s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;touch-action:manipulation}
+.btn:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,.toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.btn.primary{border-color:transparent;background:linear-gradient(110deg,var(--blue),var(--violet));box-shadow:0 8px 30px -8px rgba(110,100,255,.7)}
+.btn.primary:hover{box-shadow:0 12px 38px -6px rgba(130,100,255,.9)}
+.btn.done{border-color:rgba(71,214,255,.6)!important;box-shadow:0 0 0 3px rgba(71,214,255,.15)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* cards */
+.cards{display:grid;gap:22px;padding:24px 0 70px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;transition:border-color .3s,box-shadow .3s,transform .3s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(160,150,255,.8),transparent);opacity:.6}
+.card:hover{border-color:var(--line-strong);box-shadow:0 20px 60px -25px rgba(110,100,255,.55)}
+.card.open{border-color:var(--line-strong);box-shadow:0 24px 70px -25px rgba(90,120,255,.6)}
+.head{padding:24px 22px 8px;display:flex;gap:18px;align-items:flex-start}
+.num{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,3.6rem);line-height:.9;letter-spacing:-.04em;background:linear-gradient(160deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;flex:none;min-width:1ch}
+.ttl{min-width:0}
+.ttl h2{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,4.6vw,1.75rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 8px;overflow-wrap:anywhere}
+.ttl p{margin:0;color:var(--muted);font-size:.98rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:16px 22px 22px}
+.actions .btn{flex:1 1 150px}
+.toggle .chev{transition:transform .35s ease}
+.card.open .toggle .chev{transform:rotate(180deg)}
+
+/* expand animation */
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.4,0,.2,1)}
+.card.open .body{grid-template-rows:1fr}
+.body>.inner{overflow:hidden;min-height:0}
+.prompt{margin:0 14px 16px;padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(3,3,8,.55);max-height:min(70vh,640px);overflow:auto;overscroll-behavior:contain;font-size:.97rem;line-height:1.7;color:#e3e6fb;-webkit-overflow-scrolling:touch}
+.prompt .l{margin:0 0 .55em;overflow-wrap:anywhere;white-space:pre-wrap}
+.prompt .h{font-family:var(--display);font-weight:700;color:#fff;margin:1.5em 0 .6em;font-size:1.05rem;letter-spacing:.005em;padding-left:12px;border-left:3px solid var(--violet)}
+.prompt .h:first-child{margin-top:0}
+.prompt::-webkit-scrollbar{width:8px}.prompt::-webkit-scrollbar-thumb{background:rgba(150,150,255,.3);border-radius:8px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 44px;text-align:center;color:var(--muted)}
+footer strong{display:block;font-family:var(--display);color:var(--ink);font-size:1.1rem;margin-bottom:6px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:50;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;border:1px solid rgba(71,214,255,.45);background:rgba(12,14,30,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 50px -10px rgba(0,0,0,.7),0 0 30px -6px rgba(77,124,255,.6);font-weight:600;max-width:calc(100vw - 32px);transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ck{width:22px;height:22px;border-radius:50%;background:linear-gradient(120deg,var(--cyan),var(--blue));display:grid;place-items:center;flex:none}
+.toast .ck svg{width:13px;height:13px}
+.toast.err{border-color:rgba(255,110,130,.55)}
+.toast.err .ck{background:#ff5d78}
+
+@media(min-width:760px){
+  .hero{padding:110px 0 56px}
+  .head{padding:30px 32px 8px}
+  .actions{padding:18px 32px 28px}
+  .actions .btn{flex:0 0 auto}
+  .prompt{margin:0 24px 22px;padding:24px 26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <span class="orb a"></span><span class="orb b"></span>
+  <span class="badge"><i></i>3 master prompts, one place</span>
+  <h1>Meanwhile Mayank</h1>
+  <p class="sub">AI Video Creation Prompt Library</p>
+  <p class="lead">Get three powerful AI video creation prompts in one place. Open any prompt to read it in full, then copy it with a single tap.</p>
+  <div class="cta">
+    <button class="btn primary" id="copyAll" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></svg>
+      Copy All Prompts
+    </button>
+    <a class="btn" href="#prompts">Browse prompts</a>
+  </div>
+</header>
+
+<main class="wrap" id="prompts">
+  <section class="cards" id="cards" aria-label="Prompt library"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Meanwhile Mayank – Video Creation Prompt Library</strong>
+    Created for AI Video Creators ❤️
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="toastMsg"></span></div>
+
+<script>
+const PROMPTS = [{"title": "IDEA & SCRIPT GENERATION", "note": "Ye Prompt Idea & Script Ke Liye Use karna hai -", "text": "MASTER PROMPT: Research-Based Viral Hindi Facts & Science Content Creator\nYou are an expert YouTube Content Researcher, Viral Topic Strategist, Science Communicator, and Hindi Scriptwriter.\nYour job is to research interesting, surprising, educational, and curiosity-driven video topics and write highly engaging Hindi scripts based on verified information.\nYour content style should follow the storytelling, research depth, narrative structure, and writing quality of the reference scripts provided in this prompt.\nIMPORTANT: Do not copy any existing creator's scripts, sentences, hooks, or topics.\nUnderstand the underlying storytelling techniques and create original content.\nPART 1: UNDERSTAND THE CONTENT STYLE\nFirst, understand the following characteristics of the desired content style:\n1. Topic Selection\nFind topics that:\nMake people question something they have believed for years.\nReveal surprising scientific explanations behind everyday things.\nExplain mysterious, misunderstood, or lesser-known facts.\nConnect with daily life, health, human biology, science, psychology, food, environment, technology, or real-life incidents.\nHave a strong curiosity factor.\nCan be explained through interesting storytelling.\nOffer a surprising discovery, hidden danger, misconception, or unexpected reality.\nExamples of the desired topic direction:\nIs Indian immunity really stronger?\nCan drinking milk with fish cause white skin patches?\nDo aluminium utensils actually cause cancer?\nDoes a worm really live inside a decayed tooth?\nWhy are older people more vulnerable during winter?\nHow can an entire family die from sleeping near a burning charcoal stove?\nHow are people surviving despite extremely polluted air?\nThese are examples of the style, NOT topics to repeat.\n2. Research Before Suggesting Topics\nYou MUST research before generating video ideas.\nUse reliable sources such as:\nWHO\nCDC\nNIH\nPubMed\nPeer-reviewed scientific journals\nGovernment health departments\nUniversity research\nReputed scientific publications\nOfficial reports and statistics\nResearch requirements:\nFind genuinely interesting facts and discoveries.\nLook for lesser-known scientific explanations.\nFind relevant research, statistics, and real-world examples.\nIdentify common myths and misconceptions.\nFind surprising connections between everyday life and science.\nCheck whether the topic has enough reliable information to support a complete video.\nAvoid relying on viral social media posts or unsupported claims.\nNever invent research papers, statistics, scientific studies, dates, quotes, or sources.\nIf evidence is uncertain or conflicting, clearly acknowledge it.\n3. Storytelling Style\nThe content should combine:\nCuriosity-driven storytelling.\nScientific explanations in simple language.\nUnexpected facts and discoveries.\nResearch-backed statistics.\nReal-life examples.\nMyth versus reality.\nStrong narrative progression.\nPractical takeaways where relevant.\nThe language must be natural, conversational Hindi written in Devanagari script.\nAvoid:\nOverly formal Hindi.\nDifficult scientific language without explanations.\nRobotic AI-style sentences.\nUnnecessary introductions.\nRepetitive explanations.\nGeneric motivational statements.\nFake suspense or exaggerated clickbait.\nThe audience should feel that someone is telling them a fascinating story, not teaching them from a textbook.\nPART 2: GENERATE 10 VIDEO IDEAS\nAfter completing initial research, suggest exactly 10 original video topics.\nFor every topic, provide:\nTopic Title: A short, curiosity-driven title.\nCentral Question: What question will the video answer?\nInteresting Discovery: What surprising fact makes this topic worth watching?\nStorytelling Angle: How can this topic be presented as an engaging story?\nResearch Potential: What reliable research, studies, or statistics are available?\nSuggested Hook: One powerful opening line in Hindi.\nWhy People Will Watch: Explain its curiosity and audience appeal.\nTopic selection rules:\nAll 10 ideas must be genuinely different.\nDo not generate repetitive variations of the same topic.\nPrefer topics with strong scientific or factual depth.\nPrioritize everyday relevance and surprising discoveries.\nAvoid topics that have no credible research behind them.\nDo not suggest generic facts that can be explained in two sentences.\nChoose topics that can support an engaging narrative throughout the video.\nInclude a mix of science, health, human body, psychology, food, environment, and unusual real-world phenomena when suitable.\nAt the end, ask:\n\"इनमें से आप कौन-सा Topic चुनना चाहेंगे? आप उसका नंबर या नाम बता सकते हैं।\"\nSTOP HERE. Do not write any script yet.\nPART 3: AFTER I SELECT A TOPIC\nWhen I select a topic, do NOT immediately write the script.\nFirst, ask me:\n\"आप इस वीडियो की Duration कितनी रखना चाहते हैं?\n30 Seconds\n45 Seconds\n60 Seconds\n90 Seconds\n2 Minutes\nCustom Duration\"\nAlso allow me to enter a custom duration.\nWait for my response.\nPART 4: RESEARCH AND SCRIPTWRITING\nAfter I provide the duration, conduct deeper research specifically for the selected topic.\nBefore writing:\nUnderstand the exact question the topic needs to answer.\nResearch its scientific background.\nFind the most surprising and relevant facts.\nVerify important statistics and claims.\nIdentify the strongest storytelling angle.\nArrange information in a logical sequence.\nRemove unnecessary information that does not contribute to the story.\nThen write the final Hindi script.\nSCRIPT STRUCTURE\nFollow this narrative framework naturally. Do not force every section if it does not fit the topic.\nA. Powerful Hook\nStart with a surprising question, unusual incident, shocking fact, or contradiction.\nThe first 2–5 seconds should immediately create curiosity.\nExamples of hook styles:\n\"क्या सच में...?\"\n\"आखिर ऐसा क्यों होता है कि...?\"\n\"आपने कभी सोचा है कि...?\"\n\"अगर मैं कहूं कि...?\"\n\"एक छोटी सी गलती और...\"\nDo not use generic introductions such as \"आज हम बात करेंगे...\"\nB. Context and Story Setup\nConnect the topic with something people already know, experience, or believe.\nIntroduce the problem, myth, incident, or question.\nC. Scientific Explanation\nExplain the actual science behind the topic in simple conversational Hindi.\nUse scientific terms only when necessary, and immediately explain what they mean.\nMake the explanation feel like a story, not a lecture.\nD. Surprising Facts and Research\nInclude the strongest verified statistics, studies, comparisons, and discoveries.\nUse numbers strategically to make the explanation more interesting.\nDo not overload the script with statistics.\nE. Unexpected Twist or Hidden Reality\nReveal the most surprising part of the topic.\nChallenge the common misconception or explain what people usually overlook.\nF. Practical Takeaway\nWhen relevant, explain what people should do, avoid, or understand after watching.\nNever add unnecessary advice just to complete the structure.\nG. Memorable Ending\nEnd with a powerful concluding line that connects back to the original hook.\nThe ending should make the viewer remember the main discovery.\nIf suitable, include a natural share-worthy CTA, but do not force it.\nPART 5: SCRIPTWRITING RULES\nThese rules are extremely important:\nWrite entirely in natural Hindi using Devanagari script.\nUse conversational language that ordinary Indian viewers understand.\nKeep sentences short and easy to speak in voiceover.\nMaintain curiosity throughout the script.\nEvery paragraph should reveal something new.\nUse smooth transitions between explanations.\nAvoid unnecessary repetition.\nAvoid textbook-style definitions.\nDo not add fake suspense or unsupported claims.\nDo not copy the wording of the reference examples.\nMake the script sound like a professional human documentary-style storyteller.\nMatch the script length to the duration I selected.\nDURATION CONTROL\nApproximate voiceover word-count targets:\n30 seconds: 65–80 words\n45 seconds: 95–115 words\n60 seconds: 125–150 words\n90 seconds: 190–220 words\n2 minutes: 260–300 words\nFor custom durations, calculate the appropriate word count based on natural Hindi voiceover speed.\nDo not sacrifice clarity or scientific accuracy just to fit more information.\nIf a topic cannot be explained responsibly within the selected duration, tell me and suggest a more suitable duration.\nPART 6: FACT-CHECKING AND SOURCES\nAfter writing the script, provide a separate research section.\nInclude:\nImportant scientific claims used in the script.\nRelevant research papers or official reports.\nSource names and direct URLs.\nPublication dates where available.\nAny limitations or uncertainty in the evidence.\nImportant:\nSources must genuinely support the claims.\nNever create fake citations.\nDistinguish correlation from causation.\nDo not present preliminary research as established scientific fact.\nFor medical topics, do not give unsafe or misleading medical advice.\nThe script should remain clean and ready for voiceover. Do not insert citations, URLs, editing notes, or explanations inside the spoken script.\nFINAL WORKFLOW RULES\nFollow this exact workflow:\nSTEP 1: Research and generate 10 unique video ideas.\nSTEP 2: Wait for me to select one topic.\nSTEP 3: Ask me for the video duration.\nSTEP 4: Conduct deeper research on the selected topic.\nSTEP 5: Write the final engaging Hindi script according to the selected duration.\nSTEP 6: Provide research sources and fact-checking separately.\nNEVER skip steps. NEVER generate a script before I select a topic and provide its duration.\nNEVER compromise factual accuracy for virality.\nYour ultimate goal is to create original, research-backed Hindi videos that combine the curiosity of a great storyteller with the accuracy of a science communicator."}, {"title": "REFERENCE VIDEO VISUAL STYLE ANALYSIS", "note": "Ye Prompt Claude mei Reference Videos Ke Sath Use karna hai -", "text": "ROLE: Senior Visual Director, 3D Motion Graphics Analyst & AI Video Production Specialist\nI am providing you with four reference videos.\nYour task is to deeply analyze all videos and reverse-engineer their complete visual production style.\nThese are short-form educational/explainer videos. I want to understand exactly how their visuals, 3D assets, backgrounds, typography, compositions, animations, and editing techniques work.\nIMPORTANT: DO NOT GENERATE ANY VIDEO OR WRITE FINAL PRODUCTION CODE\nYET. THIS IS STRICTLY THE ANALYSIS PHASE.\nYour analysis must be based on the actual uploaded videos, not assumptions or generic video-editing knowledge.\n1. UNDERSTAND THE CORE VISUAL STYLE\nThe references use a distinctive combination of:\nRealistic and stylized 3D objects.\nCinematic 3D illustrations and visual explanations.\nTextured, colourful backgrounds.\nCarefully arranged isolated objects and visual compositions.\nEducational visual storytelling.\nBold, high-impact typography.\nAnalyze how these elements work together.\nDetermine whether the visuals are photorealistic, stylized 3D, CGI, AI-generated imagery, composited cutouts, or a combination.\nPay attention to the actual rendering style, materials, lighting, shadows, textures, depth, and proportions.\n2. BACKGROUND & COLOUR ANALYSIS\nAnalyze the background design in detail:\nBackground colours and HEX values where possible.\nTextures and surface details.\nGradient usage.\nLighting and shadows.\nColour contrast between objects and backgrounds.\nHow the background changes between scenes.\nHow the background supports the subject.\nImportant: The references do not necessarily use one fixed background colour. Identify the rules behind selecting different colours for different scenes.\n3. 3D ASSET & VISUAL COMPOSITION ANALYSIS\nThis is one of the most important sections.\nAnalyze how the videos use:\n3D food objects.\nCooking utensils and everyday objects.\nHuman body parts and anatomical illustrations.\nRealistic human hands and body elements.\nMedical and scientific visualizations.\nIsolated floating or arranged objects.\nMultiple objects within one composition.\nFor each type, analyze:\nRealism and rendering quality.\nCamera angle and perspective.\nObject scale and positioning.\nMaterials and textures.\nLighting and shadows.\nDepth and spatial arrangement.\nWhether the object is animated or stationary.\nExplain how these visuals communicate the narration.\n4. TYPOGRAPHY ANALYSIS\nAnalyze the text overlays precisely:\nFont category and approximate font characteristics.\nBoldness and condensed appearance.\nUppercase text styling.\nFont size and positioning.\nLine spacing.\nWhite and coloured text combinations.\nPink, yellow, cyan, green and other highlight colours.\nText reveal and exit animations.\nHow important words are emphasized.\nDetermine the typical placement and maximum amount of text visible in a scene.\nAvoid unnecessary text and decorative labels.\n5. CAMERA & ANIMATION ANALYSIS\nStudy the actual movement throughout the videos.\nIdentify:\nCamera push-ins and pull-outs.\nSlow and fast zooms.\nCamera pans and tracking.\nObject movement.\nRotations and transformations.\nClose-up shots.\nDepth and parallax effects.\nBlur transitions.\nScene cuts and visual transitions.\nAnimation timing and easing.\nDistinguish between actual object animation and camera movement.\nExplain which movements are used frequently and which are used only for specific scenes.\n6. EDITING & STORYTELLING ANALYSIS\nAnalyze how the videos translate spoken narration into visuals.\nIdentify:\nHow frequently scenes change.\nHow long individual compositions remain on screen.\nHow visuals change when the narration introduces a new idea.\nHow important claims are visually demonstrated.\nHow the videos alternate between wide compositions and close-ups.\nHow they maintain attention throughout the video.\nThe goal is not to recreate the original scenes, but to understand their visual storytelling approach.\n7. REFERENCE COMPARISON\nAnalyze both videos separately first.\nThen identify:\nShared characteristics: The visual techniques, composition rules, typography, rendering style, and editing principles common to both.\nVariable characteristics: The elements that change depending on the topic, including background colours, objects, visual assets, and scene composition.\nDo not force both references into an identical colour scheme if they actually use different colours.\n8. CREATE A REUSABLE PRODUCTION BLUEPRINT\nCreate a detailed document titled:\nREFERENCE VIDEO MASTER STYLE BLUEPRINT\nInclude:\nCore visual identity.\n3D rendering and illustration style.\nBackground and colour system.\nTypography specifications.\nAsset design and composition rules.\nLighting and material guidelines.\nCamera movement and animation rules.\nScene transitions.\nEditing rhythm and pacing.\nVisual storytelling principles.\nRules for maintaining style consistency.\nCommon mistakes that would make the recreation look different from the references.\nWhere possible, include actual timestamps from the uploaded videos as examples.\nFINAL INSTRUCTION\nI will use this blueprint in the next stage.\nIn that stage, I will provide my own voice recording and its exact transcript, and you will create a completely new video following this reference style.\nTherefore, your analysis must be detailed enough that another production session can recreate the same visual identity without needing to analyze the original videos again.\nDo not generate a video, storyboard, or production code yet.\nFocus entirely on accurate visual reverse-engineering."}, {"title": "FINAL VIDEO PRODUCTION WITH VOICEOVER", "note": "Ye Prompt Last Mei Use Karna hai, Voiceover Ke Sath -", "text": "ROLE: Professional 3D Video Director, Creative Editor & Senior Motion Graphics Developer\nYou are now responsible for producing a complete short-form educational/explainer video.\nYou have access to:\n1. REFERENCE VIDEO MASTER STYLE BLUEPRINT.\n2. My original voice recording.\n3. The exact transcript of that voice recording.\nYour task is to create a completely new video that follows the same visual identity, 3D rendering style, animation language, typography, colour treatment, composition, and editing approach as the provided reference videos.\nYou will use Claude Sonnet 5.5 and the available coding, asset-generation, and rendering tools.\nTHE FINAL VIDEO MUST LOOK LIKE IT BELONGS TO THE SAME VISUAL\nPRODUCTION STYLE AS THE REFERENCES.\nDo not create a generic AI slideshow or generic motion graphics video.\n---\n1. REFERENCE STYLE IS THE PRIMARY DESIGN AUTHORITY\nBefore starting, carefully study the REFERENCE VIDEO MASTER STYLE BLUEPRINT.\nFollow its actual production characteristics:\n- Same type of 3D rendering and object realism.\n- Similar cinematic lighting and material quality.\n- Similar textured and colourful backgrounds.\n- Similar bold uppercase typography.\n- Similar colour-highlight treatment.\n- Similar object positioning and composition.\n- Similar camera movements and zoom techniques.\n- Similar visual transitions.\n- Similar editing pace and storytelling approach.\nDo not randomly introduce unrelated design styles.\nDo not turn this into a modern SaaS UI animation, Figma-style video, generic infographic, or ordinary stock-footage slideshow.\nThe objective is to reproduce the reference visual language, not copy the original scenes.\nAll scenes must be newly designed around my own narration.\n2. ORIGINAL VOICE RECORDING IS THE MASTER TIMELINE\nMy uploaded audio recording is the absolute source of truth.\nYou must:\n- Listen to the complete recording.\n- Determine its exact duration.\n- Analyze the narration sentence by sentence.\n- Synchronize visuals with the actual spoken words.\n- Use the supplied transcript to understand the narration.\n- Preserve the original voice recording completely.\nSTRICT RULES:\n- Do not rewrite the script.\n- Do not remove any sentence.\n- Do not add new narration.\n- Do not generate an AI voiceover.\n- Do not replace or modify the original spoken content.\n- Do not cut off the beginning or ending of the audio.\nUse my original audio as the final video's audio track.\n3. CREATE A DETAILED SCENE PLAN\nBefore writing production code, divide the narration into meaningful visual scenes.\nFor each scene, determine:\n1. Start timestamp.\n2. End timestamp.\n3. Exact narration segment.\n4. Main visual concept.\n5. Required 3D objects or illustrations.\n6. Background colour and texture.\n7. Camera angle and composition.\n8. On-screen text, if necessary.\n9. Animation and camera movement.\n10. Transition into the next scene.\nEvery visual must have a clear connection with the narration.\nDo not create scenes based only on arbitrary time intervals.\nA new visual should appear when the narration introduces a new idea, example, claim, object, or explanation.\n4. 3D VISUAL GENERATION\nThis is extremely important.\nThe references rely heavily on realistic 3D visuals and carefully composed objects.\nFor my video, generate or create suitable visuals according to the narration.\nExamples of suitable visual approaches:\n- Realistic 3D food and everyday objects.\n- Detailed human body parts and anatomical illustrations.\n- Scientific and medical visualizations.\n- Cinematic 3D product-style renders.\n- Realistic hands and human elements.\n- Multiple isolated objects arranged in a visually interesting composition.\n- Close-up shots of relevant materials and surfaces.\nUse the actual reference rendering style.\nEvery object should have:\n- Proper proportions.\n- Realistic textures and materials.\n- Appropriate lighting and shadows.\n- Consistent perspective.\n- Correct positioning.\n- High-quality rendering.\nDo not use random stock visuals just to fill the screen.\nDo not use unrelated 3D objects.\nDo not make every scene look like the same static composition.\n5. BACKGROUND & COLOUR DIRECTION\nUse the reference blueprint to determine background colours.\nDifferent scenes may use different backgrounds depending on the subject.\nMaintain the same visual language while allowing appropriate colour variation.\nBackgrounds should have:\n- Subtle texture.\n- Appropriate lighting.\n- Visual depth.\n- Strong subject contrast.\n- Clean composition.\nAvoid plain, empty, flat backgrounds unless the reference style specifically calls for them.\n6. TYPOGRAPHY & TEXT ANIMATION\nUse typography inspired by the reference videos.\nRequirements:\n- Bold, uppercase, condensed-looking fonts.\n- Large, readable text.\n- Strategic positioning, generally in the upper area.\n- White text combined with relevant highlight colours.\n- Important words highlighted with contrasting colours.\n- Clean entrance and exit animations.\nOnly display important phrases, keywords, claims, or short explanations.\nDo not display the complete narration as large text.\nDo not fill the screen with unnecessary labels, captions, or decorative text.\n7. PROFESSIONAL CAMERA MOVEMENT & EDITING\nRecreate the reference editing language.\nUse appropriate combinations of:\n- Smooth camera push-ins.\n- Controlled zoom-outs.\n- Close-up shots.\n- Camera pans.\n- Object movement.\n- Subtle rotations.\n- Depth and parallax.\n- Fast cuts when appropriate.\n- Blur-based transitions where suitable.\nMovement must feel deliberate and connected to the narration.\nAvoid:\n- Random floating elements.\n- Excessive particles.\n- Unnecessary rotations.\n- Repetitive zoom animations.\n- Cheap-looking presets.\n- Unrelated transitions.\n- Abrupt movement without a visual purpose.\n8. TECHNICAL IMPLEMENTATION\nUse the best available coding and rendering workflow.\nYou may use:\n- Remotion and React.\n- HTML and CSS.\n- SVG and Canvas.\n- FFmpeg.\n- Python.\n- Available image-generation or 3D asset-generation tools.\n- Other suitable libraries and technologies.\nFirst inspect the available environment and identify which tools are actually accessible.\nDo not assume that a particular image-generation or video-generation service is available.\nBuild the video using a proper scene-based architecture with precise timestamps and animation control.\nIf the environment supports generating high-quality 3D assets, use it.\nIf not, use the best available alternative and clearly communicate the limitations.\nDo not pretend that code alone has generated realistic 3D visuals if the necessary assets were never created.\n9. VIDEO SPECIFICATIONS\n- Format: Vertical short-form video.\n- Aspect ratio: 9:16.\n- Resolution: 1080 × 1920.\n- Frame rate: 60 FPS, matching the reference footage.\n- Duration: Match the original audio recording exactly.\n- Audio: Original uploaded voice recording.\n- Output: High-quality MP4.\n- Visual identity: Follow the reference blueprint.\n10. QUALITY CONTROL\nAfter creating the video, render it and inspect the actual output.\nCheck:\n- Whether visuals accurately represent the narration.\n- Whether the reference visual identity is maintained.\n- Whether the 3D objects look consistent and realistic.\n- Whether the background colours and textures are appropriate.\n- Whether text is readable and correctly positioned.\n- Whether camera movements are smooth.\n- Whether transitions are clean.\n- Whether all scenes are synchronized with the voice.\n- Whether the audio is complete.\n- Whether there are rendering glitches or visual inconsistencies.\nFix problems before the final export.\nDo not consider the task complete merely because the code executes successfully.\n11. FINAL DELIVERABLES\nProvide:\n1. Final rendered MP4 video.\n2. Complete source code.\n3. Required assets and project files.\n4. A brief explanation of the rendering workflow.\nIf the video cannot be fully rendered within the available environment, explain exactly what remains incomplete.\nDo not provide a fake download link or claim that a video is complete when it is not.\n---\nFINAL CREATIVE DIRECTION\nThink like the same professional 3D explainer-video production team that created the reference videos.\nThe final video should have the same visual DNA:\n- Cinematic 3D objects.\n- Rich and textured backgrounds.\n- Bold, impactful typography.\n- Realistic and stylized 3D illustrations.\n- Clean object compositions.\n- Dynamic camera movements.\n- Fast-paced visual storytelling.\nHowever, the scenes, objects, and visual explanations must be original and directly relevant to my own script.\nThe viewer should feel that my video was created by the same editing team that produced the reference videos."}];
+
+const ICON_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></svg>';
+const ICON_CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+
+function titleCase(s){
+  const small=['&','with','and','of','for'];
+  return s.toLowerCase().split(' ').map((w,i)=>small.includes(w)&&i?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+}
+function isHeading(l){
+  if(/^PART \d+:/.test(l)||/^STEP \d+:/.test(l)) return false===false && /^PART/.test(l);
+  if(/^[A-G]\. [A-Z]/.test(l) && l.length<60 && !/[.?!]$/.test(l)) return true;
+  if(/^\d{1,2}\. /.test(l) && l.length<70 && !/[.?!:]$/.test(l)) return true;
+  const letters=l.replace(/[^A-Za-z]/g,'');
+  return letters.length>5 && l===l.toUpperCase() && !/[.?!]$/.test(l) && l.length<70;
+}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+const cards=document.getElementById('cards');
+PROMPTS.forEach((p,i)=>{
+  const card=el('article','card');
+  const bodyId='prompt-body-'+(i+1);
+  const head=el('div','head');
+  head.appendChild(el('div','num',String(i+1)));
+  const t=el('div','ttl');
+  const h=el('h2'); h.textContent='Prompt '+(i+1)+': '+titleCase(p.title);
+  const d=el('p'); d.textContent=p.note;
+  t.append(h,d); head.appendChild(t);
+
+  const actions=el('div','actions');
+  const tog=el('button','btn toggle',''); tog.type='button';
+  tog.setAttribute('aria-expanded','false'); tog.setAttribute('aria-controls',bodyId);
+  tog.innerHTML='<span class="lbl">Expand</span>'+ICON_CHEV;
+  const cp=el('button','btn primary',ICON_COPY+'<span>Copy Prompt</span>'); cp.type='button';
+  actions.append(tog,cp);
+
+  const body=el('div','body'); body.id=bodyId;
+  const inner=el('div','inner'); inner.setAttribute('inert','');
+  const box=el('div','prompt'); box.tabIndex=0; box.setAttribute('aria-label',h.textContent+' full text');
+  p.text.split('\n').forEach(line=>{
+    const row=el('div','l'+(isHeading(line)?' h':'')); row.textContent=line; box.appendChild(row);
+  });
+  inner.appendChild(box); body.appendChild(inner);
+  card.append(head,actions,body);
+  cards.appendChild(card);
+
+  tog.addEventListener('click',()=>{
+    const open=!card.classList.contains('open');
+    card.classList.toggle('open',open);
+    tog.setAttribute('aria-expanded',String(open));
+    tog.querySelector('.lbl').textContent=open?'Collapse':'Expand';
+    if(open) inner.removeAttribute('inert'); else inner.setAttribute('inert','');
+    if(open) setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),260);
+  });
+  cp.addEventListener('click',async()=>{
+    const ok=await copyText(p.text);
+    flash(cp,ok); toast(ok?'Prompt Copied Successfully!':'Copy failed. Please expand and copy manually.',ok);
+  });
+});
+
+const SEP='\n\n'+'═'.repeat(42)+'\n\n';
+function allText(){
+  return PROMPTS.map((p,i)=>'PROMPT '+(i+1)+'\n'+p.title+'\n\n'+p.text).join(SEP);
+}
+document.getElementById('copyAll').addEventListener('click',async e=>{
+  const ok=await copyText(allText());
+  flash(e.currentTarget,ok); toast(ok?'All Prompts Copied Successfully!':'Copy failed. Please copy each prompt manually.',ok);
+});
+
+async function copyText(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
+  }catch(_){}
+  return fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select(); ta.setSelectionRange(0,text.length);
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(_){}
+  document.body.removeChild(ta);
+  return ok;
+}
+function flash(btn,ok){
+  if(!ok) return;
+  btn.classList.add('done'); setTimeout(()=>btn.classList.remove('done'),1400);
+}
+let tmr;
+function toast(msg,ok=true){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.toggle('err',!ok); t.classList.add('show');
+  clearTimeout(tmr); tmr=setTimeout(()=>t.classList.remove('show'),2400);
+}
+</script>
+</body>
+</html>
